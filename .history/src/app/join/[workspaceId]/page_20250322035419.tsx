@@ -1,0 +1,12 @@
+"use client";
+
+const JoinPage = () => {
+    return ( 
+        <div>
+            Join <Page></Page>
+        </div>
+     );
+}
+
+ 
+export default JoinPage;

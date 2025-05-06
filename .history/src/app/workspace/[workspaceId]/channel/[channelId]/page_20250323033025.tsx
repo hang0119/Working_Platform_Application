@@ -1,0 +1,18 @@
+"use client";
+
+import { useGetChannel } from "@/features/channels/api/use-get-channel";
+import { useChannelId } from "@/hooks/use-channel-id";
+
+const ChannelIdPage = () => {
+    const channelId = useChannelId();
+
+    const {data} = useGetChannel({id:channelId});
+
+    return (
+        <div>
+            ChannelIDPAGE
+        </div>
+    );
+}
+ 
+export default ChannelIdPage;

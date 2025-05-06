@@ -1,0 +1,44 @@
+import { Button } from "@/components/ui/button";
+import { useWorkspaceId } from "@/hooks/use-workspace-id";
+import { LucideIcon } from "lucide-react";
+import { IconType } from "react-icons/lib";
+import { cva, type VariantProps } from "class-variance-authority"
+
+const sidebarItemVariant = cva(
+    "flex items-center gap-1.5 justify-center font-normal h-7 px-[18px] text-sm overflow-hidden",
+    {
+    variants:{
+        variant:{
+            default:"text-[#f9edffcc]",
+            active:"text-[#"
+        }
+    }
+}
+)
+
+interface SidebarItemProps {
+    label: string;
+    id: string;
+    icon: LucideIcon | IconType;
+}
+
+export const SidebarItem = ({
+    label,
+    id,
+    icon: Icon,
+}: SidebarItemProps) => {
+    const workspaceId = useWorkspaceId();
+
+    return (
+        <Button
+            variant="transparent"
+            size="sm"
+            asChild
+        >
+            <a href={`/workspace/${workspaceId}/channel/${id}`} className="flex items-center gap-2">
+                <Icon size={20} className="text-white" />
+                <span>{label}</span>
+            </a>
+        </Button>
+    );
+};

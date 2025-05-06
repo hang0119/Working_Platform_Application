@@ -1,0 +1,15 @@
+import { mutation, QueryCtx, query} from "./_generated/server";
+import { Id } from "._"
+
+const getMember = async (
+    ctx:QueryCtx, 
+    workspaceId:Id<"workspaces">,
+    userId:Id<"users">  
+) => {
+    return ctx.db
+    .query("members")
+    .withIndex("by_workspace_id_user_id", (q)=>
+        q.eq("workspaceId", workspaceId).eq("userId", userId),
+    )
+    .unique();
+}

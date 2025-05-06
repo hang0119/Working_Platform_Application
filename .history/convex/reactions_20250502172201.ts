@@ -1,0 +1,20 @@
+import { mutation, QueryCtx, query} from "./_generated/server";
+import { Id } from "./_generated/dataModel";
+
+const getMember = async (
+    ctx:QueryCtx, 
+    workspaceId:Id<"workspaces">,
+    userId:Id<"users">  
+) => {
+    return ctx.db
+    .query("members")
+    .withIndex("by_workspace_id_user_id", (q)=>
+        q.eq("workspaceId", workspaceId).eq("userId", userId),
+    )
+    .unique();
+}
+
+export const toggle = mutation({
+    args:{messageId:v.id("messages"),},
+    handler:async() =>{},
+})

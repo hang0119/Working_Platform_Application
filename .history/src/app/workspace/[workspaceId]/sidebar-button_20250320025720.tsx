@@ -1,0 +1,7 @@
+import { LucideIcon } from "lucide-react";
+import { IconType } from "react-icons/lib";
+
+interface SidebarButtonProps{
+    icon:LucideIcon | IconType;
+    label:string
+}

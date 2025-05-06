@@ -1,0 +1,18 @@
+"use client";
+
+import { useWorkspaceId } from "@/hooks/use-workspace-id";
+import { useMemberId } from "@/hook/use-member-id";
+
+const MemberIdPage = () => {
+    const memberId = useMemberId();
+    const workspaceId = useWorkspaceId();
+
+    return(
+        <div>
+            Member Id Page
+        </div>
+    );
+
+}
+
+export default MemberIdPage;

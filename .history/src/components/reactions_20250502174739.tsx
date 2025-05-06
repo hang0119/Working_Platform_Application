@@ -1,0 +1,4 @@
+interface ReactionsProps{
+    data:Array<
+    >
+}

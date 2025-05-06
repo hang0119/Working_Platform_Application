@@ -1,0 +1,45 @@
+import { useState } from "react";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
+
+import { useCreateChannelModal } from "../store/use-create-channel-modal";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
+export const CreateChannelModal = () =>{
+    const [ open, setOpen ] = useCreateChannelModal();
+    const [ name, setName ] = useState("");
+    const handleChange = (e:React.ChangeEvent<HTML)
+
+    return(
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent>
+                <DialogHeader>
+                        <DialogTitle>Add a Channel</DialogTitle>
+                </DialogHeader>
+                <form className="space-y-4">
+                    <Input
+                        value=""
+                        disabled={false}
+                        onChange={()=>{}}
+                        required
+                        autoFocus
+                        minLength={3}
+                        maxLength={80}
+                        placeholder="e.g. Plan-Budget"                    
+                    />
+                    <div className="flex justify-end">
+                        <Button disabled={false}>
+                            Create
+                        </Button>
+                    </div>
+                </form>
+            </DialogContent>
+        </Dialog>
+    )
+}

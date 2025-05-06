@@ -1,0 +1,14 @@
+import{
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
+import { XIcon } from 
+
+interface ThumbnailProps{
+    url:string | null | undefined;
+};
+
+export const Thumbnail = ({url}:ThumbnailProps) =>{}

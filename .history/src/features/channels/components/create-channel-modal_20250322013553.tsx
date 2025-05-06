@@ -1,0 +1,19 @@
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from "@/components/ui/dialog";
+
+import { useCreateChannelModal } from "../store/use-create-channel-modal";
+
+export const useCreateChannelModal = () =>{
+    const [ open, setOpen ] = useCreateChannelModal();
+
+    return(
+        <Dialog open={open} onOpenChange={setOpen}>
+
+        </Dialog>
+    )
+}

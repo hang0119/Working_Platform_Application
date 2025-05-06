@@ -1,0 +1,11 @@
+import { GetMessagesReturnType } from "@/features/messages/api/use-get-messages";
+
+interface MessageListProps{
+    memberName?:string;
+    memberImage?:string;
+    channelName?:string;
+    channelCreationTime?:number;
+    variant?:"channel" | "thread" | "conversation";
+    data: GetMessagesReturnType | undefined;
+    loadMore:() => void;
+}

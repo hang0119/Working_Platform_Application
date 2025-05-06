@@ -1,0 +1,3 @@
+interface MessageListProps{
+    memberName?:string
+}

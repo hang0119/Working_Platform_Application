@@ -1,0 +1,19 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CraeteWorkSpaceModal } from "@/features/workspaces/components/create-worskspace-modal";
+
+export const Modals = () =>{
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(()=>{
+        setMounted(true);
+    },[]);
+    if(!mounted) return
+
+    return(
+        <>
+            <CraeteWorkSpaceModal/>
+        </>
+    );
+};

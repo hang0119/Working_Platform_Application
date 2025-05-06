@@ -1,0 +1,26 @@
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { format } from "date-fns";
+
+interface ConversationHeroProps{
+    name:string;
+    image:string;
+};
+
+export const ConversationHero = ({name, image}: ConversationHeroProps)=>{
+    const avatarFallback
+    return(
+        <div className="mt-[88px] mx-5 mb-4">
+            <div className="flex items-center gap-x-1 mb-2">
+                <Avatar className="size-14 mr-2">
+                    <AvatarImage src={image} />
+                </Avatar>
+            </div>
+            <p className="text-2x1 font-bold">
+                {name}
+            </p>
+            <p className="font-normal text-slate-800 mb-4">
+                This Conversation Is Just Between You And <strong>{name}</strong>
+            </p>
+        </div>
+    )
+}

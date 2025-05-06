@@ -1,0 +1,19 @@
+import { format } from "date-fns";
+
+interface ConversationHeroProps{
+    name:string;
+    image:string;
+};
+
+export const ConversationHero = ({name, image}: ConversationHeroProps)=>{
+    return(
+        <div className="mt-[88px] mx-5 mb-4">
+            <p className="text-2x1 font-bold">
+                {name}
+            </p>
+            <p className="font-normal text-slate-800 mb-4">
+                This Conversation Is Just Between You And <strong>{name}</strong>
+            </p>
+        </div>
+    )
+}

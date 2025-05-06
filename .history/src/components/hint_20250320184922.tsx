@@ -1,0 +1,30 @@
+"use client"
+
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+interface HintProps{
+    label:string;
+    children:React.ReactNode;
+    side?:"top" | "right" | "bottom" | "left";
+    align?: "Start" | "Center" | "End";
+};
+
+export const Hint = ({
+    label,
+    children,
+    side,
+    align
+}:HintProps)=>{
+    return(
+        <TooltipProvider>
+            <Tooltip delayDuration={50}>
+
+            </Tooltip>
+        </TooltipProvider>
+    );
+};

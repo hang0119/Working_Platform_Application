@@ -1,0 +1,21 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CreateWorkSpaceModal } from "@/features/workspaces/components/create-worskspace-modal";
+import { CreateChannelModal } from ""
+
+export const Modals = () =>{
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(()=>{
+        setMounted(true);
+    },[]);
+    
+    if(!mounted) return null;
+
+    return(
+        <>
+            <CreateWorkSpaceModal/>
+        </>
+    );
+};

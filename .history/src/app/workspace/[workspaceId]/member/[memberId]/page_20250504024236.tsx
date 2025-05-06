@@ -1,0 +1,24 @@
+"use client";
+
+import { useWorkspaceId } from "@/hooks/use-workspace-id";
+import { useMemberId } from "@/hooks/use-member-id";
+
+const MemberIdPage = () => {
+    const memberId = useMemberId();
+    const workspaceId = useWorkspaceId();
+
+    const { data, mutate, isPending } = useCreateOrGetConversation();
+
+    useEffect(()=>{
+        
+    })
+
+    return(
+        <div>
+            {JSON.stringify({memberId, workspaceId})}
+        </div>
+    );
+
+}
+
+export default MemberIdPage;

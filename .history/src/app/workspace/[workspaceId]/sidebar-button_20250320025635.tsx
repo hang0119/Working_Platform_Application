@@ -1,0 +1,3 @@
+interface SidebarButtonProps{
+    icon:
+}

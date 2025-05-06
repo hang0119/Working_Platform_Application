@@ -1,0 +1,17 @@
+import { Button } from "@/components/ui/button";
+
+interface HeaderProps{
+    title:string;
+};
+
+export const Header = ({title}:HeaderProps) => {
+    return (
+        <div className="bg-white border-b h-[49px] flex items-center px-4 overflow-hidden">
+            <Button variant="ghost" className="text-lg font-semibold px-2 overflow-hidden w-auto">
+                <span># {title}</span>
+            </Button>
+        </div>
+    );
+}
+ 
+export default Header;

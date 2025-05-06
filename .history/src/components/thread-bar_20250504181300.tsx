@@ -1,0 +1,21 @@
+interface ThreadBarProps{
+    count?:number;
+    image?:string;
+    timestamp?:number;
+    onClick?:() => void;
+};
+
+export const ThreadBar=({
+    count,
+    image,
+    timestamp,
+    onClick,
+}: ThreadBarProps) =>{
+    if(!count || !timestamp || !image) return null;
+
+    return(
+        <button>
+            
+        </button>
+    )
+}

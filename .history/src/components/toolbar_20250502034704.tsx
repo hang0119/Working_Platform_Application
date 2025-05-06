@@ -1,0 +1,8 @@
+interface ToolbarProps{
+    isAuthor:boolean;
+    isPending:boolean;
+    handleEdit:()=>void;
+    handleThread:()=>void;
+    handleDelete:()=>void;
+    handleReaction:()=>void;
+}

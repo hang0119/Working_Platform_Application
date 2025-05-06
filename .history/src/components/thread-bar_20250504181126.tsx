@@ -1,0 +1,3 @@
+interface ThreadBarProps{
+    count?:n
+}

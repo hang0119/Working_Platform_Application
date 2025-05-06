@@ -1,0 +1,7 @@
+export const createOrGet = mutation({
+    args:{
+        workspaceId:v.id("workspaces"),
+        memberId:v.id("workspaces"),
+    },
+    handler
+})

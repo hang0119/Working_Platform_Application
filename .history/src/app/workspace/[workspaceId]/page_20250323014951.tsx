@@ -1,0 +1,26 @@
+"use client";
+
+import { useGetChannels } from "@/features/channels/api/use-get-channels";
+import { useCreateChannelModal } from "@/features/channels/store/use-create-channel-modal";
+import { useGetWorkSpace } from "@/features/workspaces/api/use-get-workspace";
+import { useWorkspaceId } from "@/hooks/use-workspace-id";
+import { useRouter } from "next/navigation";
+
+
+const WorkspaceIdPage = ()=>{
+    const workspaceId = useWorkspaceId();
+    const router = useRouter();
+    const [ open, setOpen ] = useCreateChannelModal();
+    const { data:workspace, isLoading: workspaceLoading } = useGetWorkSpace({id: workspaceId});
+    const { data: channels, isLoading:  channelsLoading } = useGetChannels({
+        workspaceId,
+    })
+
+    return ( 
+        <div>
+            Workspace id page
+        </div>
+     );
+}
+ 
+export default WorkspaceIdPage;
