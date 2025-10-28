@@ -1,7 +1,0 @@
-"use client";
-
-import { Provider } from "jotai";
-
-interface JotaiProviderProps{
-    children:
-}

@@ -1,3 +1,0 @@
-interface MessageProps{
-    id:Id<"">
-}

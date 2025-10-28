@@ -73,11 +73,11 @@ const JoinPage = ({params}:JoinPageProps) => {
                         character:
                             "uppercase h-12 w-12 rounded-md border border-gray-300 flex items-center justify-center text-lg font-medium text-gray-500",
                         characterInactive:
-                            "bg-gray-200 border border-gray-300",  // 更清晰的灰色背景
+                            "bg-gray-200 border border-gray-300",  
                         characterSelected:
-                            "bg-blue-100 border border-blue-500 text-black",  // 聚焦状态更明显
+                            "bg-blue-100 border border-blue-500 text-black", 
                         characterFilled:
-                            "bg-white border border-gray-400 text-black"  // 已填充字符
+                            "bg-white border border-gray-400 text-black"  
                     }}
                     autoFocus
                 />

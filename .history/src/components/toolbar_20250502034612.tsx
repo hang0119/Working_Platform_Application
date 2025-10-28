@@ -1,4 +1,0 @@
-interface ToolbarProps{
-    isAuthor:boolean;
-    
-}

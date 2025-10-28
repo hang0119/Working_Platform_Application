@@ -3,56 +3,63 @@ import { api } from "../../../../convex/_generated/api";
 import { useCallback, useMemo, useState } from "react";
 import { Doc, Id } from "../../../../convex/_generated/dataModel";
 
-type RequestType = {workspaceId:Id<"workspaces">};
+type RequestType = { workspaceId: Id<"workspaces"> };
 type ResponseType = Id<"workspaces"> | null;
 
 type Options = {
-    onSuccess?: (data:ResponseType) =>void;
-    onError?: (error:Error) =>void;
-    onSettled?: ()=>void;
-    throwError?:boolean;
+  onSuccess?: (data: ResponseType) => void;
+  onError?: (error: Error) => void;
+  onSettled?: () => void;
+  throwError?: boolean;
 };
 
-export const useNewJoinCode = () =>{
-    const[data,setData] =useState<ResponseType>(null);
-    const[error, setError] = useState<Error | null>(null);
-    const[status, setStatus] = useState<"success" | "error" | "settled" | "pending" | null>(null);
+export const useNewJoinCode = () => {
+  const [data, setData] = useState<ResponseType>(null);
+  const [error, setError] = useState<Error | null>(null);
+  const [status, setStatus] = useState<"success" | "error" | "settled" | "pending" | null>(null);
 
+  const isPending = useMemo(() => status === "pending", [status]);
+  const isSuccess = useMemo(() => status === "success", [status]);
+  const isError = useMemo(() => status === "error", [status]);
+  const isSettled = useMemo(() => status === "settled", [status]);
 
-    const isPending = useMemo(()=>status ==="pending",[status]);
-    const isSuccess = useMemo(()=>status ==="success",[status]);
-    const isError = useMemo(()=>status ==="error",[status]);
-    const isSettled = useMemo(()=>status ==="settled",[status]);
+  const mutation = useMutation(api.workspaces.newJoinCode);
 
-    const mutation = useMutation(api.workspaces.newJoinCode);
+  const mutate = useCallback(
+    async (values: RequestType, options?: Options) => {
+      try {
+        setData(null);
+        setError(null);
+        setStatus("pending");
 
-    const mutate = useCallback(async(values:RequestType, options?: Options) => {
-        try {
-            setData(null);
-            setError(null);
-            setStatus("pending");
+        const response = await mutation(values);
+        setData(response); // Store the successful response
+        setStatus("success"); // Set success status after response
+        options?.onSuccess?.(response); // Success callback
 
-            const response = await mutation(values);
-            options?.onSuccess?.(response);
-            return response;
-        } catch(error){
-            setStatus("error");
-            options?.onError?.(error as Error);
-            if(options?.throwError){
-                throw error;
-            }
-        } finally{
-            setStatus("settled");
-            options?.onSettled?.();
+        return response;
+      } catch (error) {
+        setStatus("error");
+        setError(error as Error); // Capture error
+        options?.onError?.(error as Error); // Error callback
+        if (options?.throwError) {
+          throw error; // Propagate error if throwError is true
         }
-    },[ mutation ]);
-    return{
-        mutate,
-        data,
-        error,
-        isPending,
-        isSuccess,
-        isError,
-        isSettled,
-    };
+      } finally {
+        setStatus("settled");
+        options?.onSettled?.(); // Call settled callback
+      }
+    },
+    [mutation]
+  );
+
+  return {
+    mutate,
+    data,
+    error,
+    isPending,
+    isSuccess,
+    isError,
+    isSettled,
+  };
 };

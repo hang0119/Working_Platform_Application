@@ -42,6 +42,8 @@ interface MessageProps {
     threadImage?: string;
     threadName?:string;
     threadTimestamp?: number;
+    isRead?: boolean;
+    variant?: "channel" | "conversation" | "thread";
 };
 
 const formatFullTime = (date: Date) => {
@@ -68,6 +70,8 @@ export const Message = ({
     threadImage,
     threadName,
     threadTimestamp,
+    isRead,
+    variant = "channel",
 }: MessageProps) => {
     const { parentMessageId, onOpenMessage, onOpenProfile, onClose} = usePanel();
     const [ConfirmDialog, confirm] = useConfirm(
@@ -143,7 +147,13 @@ export const Message = ({
                             <Editor
                             onSubmit={handleUpdate}
                             disabled={isPending}
-                            defaultValue={JSON.parse(body)}
+                            defaultValue={(() => {
+                                try {
+                                    return JSON.parse(body);
+                                } catch {
+                                    return [{ insert: body + '\n' }];
+                                }
+                            })()}
                             onCancel={()=>setEditingId(null)}
                             variant="update"
                         />
@@ -190,12 +200,15 @@ export const Message = ({
         <>
         <ConfirmDialog/>
         <div className={cn(
-            "flex flex-col gap-2 p-1.5 px-5 hover:bg-gray-100/60 group relative",
+            "flex flex-col gap-2 p-1.5 px-5 group relative",
+            variant === "channel" ? "items-start" : (isAuthor ? "items-end" : "items-start"),
             isEditing && "bg-[#f2c74433] hover:bg-[#f2c74433]",
-            isRemovingMessage && 
-                "bg-rose-500/50 transform transition-all scale-y-0 origin-bottom duration-200"
+            isRemovingMessage && "bg-rose-500/50 transform transition-all scale-y-0 origin-bottom duration-200"
         )}>
-            <div className="flex items-start gap-2">
+            <div className={cn(
+                "flex items-start gap-2",
+                variant === "channel" ? "flex-row" : (isAuthor ? "flex-row" : "flex-row-reverse")
+            )}>
                 <button onClick={() => onOpenProfile(memberId)}>
                     <Avatar>
                         <AvatarImage  src={authorImage} />
@@ -209,22 +222,33 @@ export const Message = ({
                         <Editor
                             onSubmit={handleUpdate}
                             disabled={isPending}
-                            defaultValue={JSON.parse(body)}
+                            defaultValue={(() => {
+                                try {
+                                    return JSON.parse(body);
+                                } catch {
+                                    return [{ insert: body + '\n' }];
+                                }
+                            })()}
                             onCancel={()=>setEditingId(null)}
                             variant="update"
                         />
                     </div>
                 ):(
-                <div className="flex flex-col w-full overflow-hidden">
-                    <div className="text-sm">
+                <div className={cn(
+                    "flex flex-col w-full overflow-hidden px-4 py-2",
+                    variant === "conversation"
+                        ? "rounded-2xl shadow-md "+(isAuthor ? "bg-purple-100/80 border-2 border-purple-300" : "bg-white/90 border-2 border-slate-200")
+                        : "rounded-lg bg-white"
+                )}>
+                    <div className="text-sm flex items-center">
                         <button onClick={()=> onOpenProfile(memberId)} className="font-bold text-primary hover:underline">
                             {authorName}
                         </button>
                         <span>&nbsp;&nbsp;</span>
                         <Hint label={formatFullTime(new Date(createdAt))}>
-                        <button className="text-xs text-muted-foreground hover:underline">
-                            {format(new Date(createdAt),"h:mm a")}
-                        </button>
+                            <button className="text-xs text-muted-foreground hover:underline">
+                                {format(new Date(createdAt),"h:mm a")}
+                            </button>
                         </Hint>
                     </div>
                     <Renderer value={body} />
@@ -240,6 +264,13 @@ export const Message = ({
                         timestamp={threadTimestamp}
                         onClick={() => onOpenMessage(id)}
                     />
+                    {variant === "conversation" && isAuthor && (
+                        <div className="flex justify-end mt-1">
+                            <span className={isRead ? "text-green-500 text-xs font-bold" : "text-gray-400 text-xs font-bold"}>
+                                {isRead ? "✔✔ seen" : "✔ unseen"}
+                            </span>
+                        </div>
+                    )}
                 </div>
                 )}
             </div>

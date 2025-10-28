@@ -5,9 +5,9 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
 import { Modals } from "@/components/modals";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "sonner";
 import { JotaiProvider } from "@/components/jotai-provider";
-import { NuqsAdapter } from "nuqs/adapters/next/app"; // ✅ 加入这一行
+import { NuqsAdapter } from "nuqs/adapters/next/app"; 
 
 const inter = Inter({ subsets: ["latin"] });
 

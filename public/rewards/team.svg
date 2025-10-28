@@ -1,0 +1,29 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="teamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="100%" style="stop-color:#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <!-- Person 1 -->
+  <circle cx="30" cy="30" r="8" fill="url(#teamGrad)"/>
+  <ellipse cx="30" cy="50" rx="12" ry="8" fill="url(#teamGrad)"/>
+  <!-- Person 2 -->
+  <circle cx="50" cy="25" r="10" fill="#10B981"/>
+  <ellipse cx="50" cy="47" rx="14" ry="10" fill="#10B981"/>
+  <!-- Person 3 -->
+  <circle cx="70" cy="30" r="8" fill="#F59E0B"/>
+  <ellipse cx="70" cy="50" rx="12" ry="8" fill="#F59E0B"/>
+  <!-- Hands joining -->
+  <circle cx="35" cy="45" r="3" fill="#FEF2F2"/>
+  <circle cx="42" cy="42" r="3" fill="#FEF2F2"/>
+  <circle cx="58" cy="42" r="3" fill="#FEF2F2"/>
+  <circle cx="65" cy="45" r="3" fill="#FEF2F2"/>
+  <!-- Speech bubbles -->
+  <circle cx="25" cy="15" r="6" fill="#E5E7EB"/>
+  <circle cx="50" cy="10" r="6" fill="#E5E7EB"/>
+  <circle cx="75" cy="15" r="6" fill="#E5E7EB"/>
+  <!-- Activity symbols -->
+  <rect x="20" y="70" width="60" height="20" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2" rx="5"/>
+  <text x="50" y="83" text-anchor="middle" fill="#374151" font-size="10" font-weight="bold">TEAM</text>
+</svg> 

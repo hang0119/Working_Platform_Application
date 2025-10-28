@@ -1,5 +1,0 @@
-export const createOrGet = mutation({
-    args:{
-        workspaceId:v.id("workspaces"),
-    }
-})

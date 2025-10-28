@@ -1,0 +1,21 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="priorityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EF4444"/>
+      <stop offset="100%" style="stop-color:#DC2626"/>
+    </linearGradient>
+  </defs>
+  <!-- Priority arrow up -->
+  <polygon points="50,15 35,35 65,35" fill="url(#priorityGrad)"/>
+  <rect x="45" y="35" width="10" height="30" fill="url(#priorityGrad)"/>
+  <!-- Message bubble -->
+  <rect x="20" y="50" width="60" height="30" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2" rx="5"/>
+  <circle cx="30" cy="60" r="2" fill="#6B7280"/>
+  <circle cx="40" cy="60" r="2" fill="#6B7280"/>
+  <circle cx="50" cy="60" r="2" fill="#6B7280"/>
+  <rect x="25" y="68" width="30" height="2" fill="#9CA3AF" rx="1"/>
+  <rect x="60" y="68" width="10" height="2" fill="#9CA3AF" rx="1"/>
+  <!-- Badge -->
+  <circle cx="75" cy="25" r="8" fill="#EF4444"/>
+  <text x="75" y="28" text-anchor="middle" fill="white" font-size="8" font-weight="bold">!</text>
+</svg> 

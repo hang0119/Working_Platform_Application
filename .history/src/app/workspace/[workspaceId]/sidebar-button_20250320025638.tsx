@@ -1,3 +1,0 @@
-interface SidebarButtonProps{
-    icon:Lucide
-}

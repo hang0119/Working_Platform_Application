@@ -22,6 +22,7 @@ import {
     return;
   });
   
+  // 配置中间件匹配所有非静态资源请求
   export const config = {
     matcher: ["/((?!.*\\..*|_next).*)"],
   };

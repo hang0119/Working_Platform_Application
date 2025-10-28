@@ -1,27 +1,45 @@
+"use client"; 
+
 import { Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
-import { format } from "date-fns";
+import { UserCircle2Icon, LockIcon } from "lucide-react"; 
+import { cn } from "@/lib/utils"; 
 
 interface ConversationHeroProps{
-    name?:string;
-    image?:string;
-};
+  name?:string | null; 
+  image?:string | null; 
+}
 
-export const ConversationHero = ({name = "Member", image}: ConversationHeroProps)=>{
-    const avatarFallback = name.charAt(0).toUpperCase();
-    return(
-        <div className="mt-[88px] mx-5 mb-4">
-            <div className="flex items-center gap-x-1 mb-2">
-                <Avatar className="size-14 mr-2">
-                    <AvatarImage src={image} />
-                    <AvatarFallback>{avatarFallback}</AvatarFallback>
-                </Avatar>
-            <p className="text-2x1 font-bold">
-                {name}
-            </p>
-            </div>
-            <p className="font-normal text-slate-800 mb-4">
-                This Conversation Is Just Between You And <strong>{name}</strong>
-            </p>
-        </div>
-    )
+export const ConversationHero = ({name: initialName, image}: ConversationHeroProps) => {
+  const name = initialName || "Member"; 
+  const avatarFallback = name ? name.charAt(0).toUpperCase() : <UserCircle2Icon className="w-8 h-8" />;
+
+  return(
+        <div className={cn(
+      "flex flex-col items-center justify-center p-6 pt-8 sm:p-8 text-center",
+      "border-b border-slate-200 dark:border-slate-700/80",
+      "bg-white dark:bg-slate-800" 
+    )}>
+      <div className="relative mb-4">
+        <Avatar className="h-20 w-20 sm:h-24 sm:w-24 border-4 border-white dark:border-slate-700 shadow-lg ring-2 ring-purple-300 dark:ring-purple-600">
+          <AvatarImage src={image || undefined} alt={name} />
+          <AvatarFallback 
+            className={cn(
+              "text-3xl sm:text-4xl font-semibold",
+              "bg-gradient-to-br from-purple-100 to-indigo-100 dark:from-purple-700 dark:to-indigo-700",
+              "text-purple-600 dark:text-purple-200"
+            )}
+          >
+            {avatarFallback}
+          </AvatarFallback>
+        </Avatar>
+      </div>
+      <h1 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100">
+        {name}
+      </h1>
+      <p className="mt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md flex items-center justify-center">
+        <LockIcon className="inline-block h-3.5 w-3.5 mr-1.5 opacity-75" />
+        This conversation is just between you and <strong className="font-medium text-slate-700 dark:text-slate-300 mx-1">{name}</strong>.
+      </p>
+    </div>
+  )
 }

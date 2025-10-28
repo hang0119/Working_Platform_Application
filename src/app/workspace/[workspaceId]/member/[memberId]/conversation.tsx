@@ -12,11 +12,10 @@ import { usePanel }from "@/hooks/use-panel";
 
 interface ConversationProps {
   id: Id<"conversations">;
+  memberId: Id<"members">;
 }
 
-export const Conversation = ({ id }: ConversationProps) => {
-  const memberId = useMemberId();
-
+export const Conversation = ({ id, memberId }: ConversationProps) => {
   const { onOpenProfile } = usePanel();
 
   const { data: member, isLoading: memberLoading } = useGetMember({ id: memberId });
@@ -34,11 +33,24 @@ export const Conversation = ({ id }: ConversationProps) => {
     );
   }
 
+  if (!member) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <div className="text-center">
+          <h3 className="text-lg font-semibold text-red-500">Error Loading Member</h3>
+          <p className="text-sm text-muted-foreground mt-2">
+            Failed to load member information
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="h-[100dvh] flex flex-col overflow-hidden bg-background">
       <Header
-        memberName={member?.user.name}
-        memberImage={member?.user.image}
+        memberName={member.user.name}
+        memberImage={member.user.image}
         onClick={() => onOpenProfile(memberId)}
       />
 
@@ -46,8 +58,8 @@ export const Conversation = ({ id }: ConversationProps) => {
         <MessageList
           data={results}
           variant="conversation"
-          memberImage={member?.user.image}
-          memberName={member?.user.name}
+          memberImage={member.user.image}
+          memberName={member.user.name}
           loadMore={loadMore}
           isLoadingMore={status === "LoadingMore"}
           canLoadMore={status === "CanLoadMore"}
@@ -55,7 +67,7 @@ export const Conversation = ({ id }: ConversationProps) => {
       </div>
       <div className="px-4 pb-4 pt-2 border-t border-border bg-background">
         <ChatInput
-          placeholder={`Message ${member?.user.name}`}
+          placeholder={`Message ${member.user.name}`}
           conversationId={id}
         />
       </div>

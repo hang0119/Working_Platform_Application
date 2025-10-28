@@ -46,7 +46,7 @@ export const Reactions = ({
                 )}>
                     {reaction.value}
                     <span
-                        className={cn(
+                      className={cn(
                             "text-xs font-semibold text-muted-foreground",
                             reaction.memberIds.includes(currentMemberId) && "text-blue-500"
                         )}

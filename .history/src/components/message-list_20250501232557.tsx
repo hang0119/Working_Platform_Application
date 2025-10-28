@@ -1,6 +1,0 @@
-interface MessageListProps{
-    memberName?:string;
-    memberImage?:string;
-    channelName?:string;
-    
-}

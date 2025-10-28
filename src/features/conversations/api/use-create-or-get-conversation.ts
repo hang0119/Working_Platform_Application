@@ -37,11 +37,15 @@ export const useCreateOrGetConversation = () =>{
             setStatus("pending");
 
             const response = await mutation(values);
+            setData(response);
+            setStatus("success");
             options?.onSuccess?.(response);
             return response;
         } catch(error){
+            const errorObj = error as Error;
+            setError(errorObj);
             setStatus("error");
-            options?.onError?.(error as Error);
+            options?.onError?.(errorObj);
             if(options?.throwError){
                 throw error;
             }

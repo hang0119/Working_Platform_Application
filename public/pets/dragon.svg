@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 身体 -->
+  <path d="M100 40C60 40 40 80 40 120C40 160 80 180 100 180C120 180 160 160 160 120C160 80 140 40 100 40Z" fill="#FF6B6B"/>
+  
+  <!-- 眼睛 -->
+  <circle cx="70" cy="90" r="8" fill="white"/>
+  <circle cx="130" cy="90" r="8" fill="white"/>
+  <circle cx="70" cy="90" r="4" fill="black"/>
+  <circle cx="130" cy="90" r="4" fill="black"/>
+  
+  <!-- 腮红 -->
+  <circle cx="60" cy="110" r="10" fill="#FFB6C1" opacity="0.5"/>
+  <circle cx="140" cy="110" r="10" fill="#FFB6C1" opacity="0.5"/>
+  
+  <!-- 嘴巴 -->
+  <path d="M80 120C80 120 100 140 120 120" stroke="black" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- 角 -->
+  <path d="M70 50C70 50 60 30 80 40" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 50C130 50 140 30 120 40" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- 翅膀 -->
+  <path d="M60 80C40 60 20 80 30 100" fill="#FF6B6B" opacity="0.8"/>
+  <path d="M140 80C160 60 180 80 170 100" fill="#FF6B6B" opacity="0.8"/>
+  
+  <!-- 尾巴 -->
+  <path d="M100 160C100 160 80 180 70 170" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
+</svg> 

@@ -20,8 +20,14 @@ const Renderer = ({ value }: RendererProps) =>{
 
         quill.enable(false);
 
-        const contents = JSON.parse(value);
-        quill.setContents(contents);
+        try {
+            // Try to parse as JSON (Quill Delta format)
+            const contents = JSON.parse(value);
+            quill.setContents(contents);
+        } catch (error) {
+            // If parsing fails, treat as plain text
+            quill.setText(value);
+        }
 
         const isEmpty = quill.getText().replace(/<(.|\n)*?>/g, "").trim().length === 0;
         setIsEmpty(isEmpty);

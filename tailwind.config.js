@@ -7,7 +7,11 @@ content: [
 ],
 
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'sidebar-bg': '#5e2c5f', // Add custom sidebar background color
+      },
+    },
   },
   plugins: [],
 };

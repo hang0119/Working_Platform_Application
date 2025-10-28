@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Id } from "../../../../convex/_generated/dataModel"
 import { useGetMember} from "../api/use-get-member";
-import { XIcon, Loader,AlertTriangle, MailIcon, ChevronDownIcon } from "lucide-react";
+import { XIcon, Loader,AlertTriangle, MailIcon, ChevronDownIcon, TrophyIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
@@ -13,6 +13,8 @@ import { toast } from "sonner";
 import { useConfirm } from "@hooks/use-confirm";
 import { useRouter } from "next/navigation";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuRadioGroup, DropdownMenuRadioItem} from "@/components/ui/dropdown-menu"
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 interface ProfileProps{
     memberId:Id<"members">;
@@ -46,6 +48,12 @@ export const Profile =({memberId, onClose}:ProfileProps) =>{
 
     const { mutate:updateMember, isPending:isUpdatingMember } = useUpdateMember();
     const { mutate:removeMember, isPending:isRemovingMember } = useRemoveMember();
+
+    // 查询成就
+    const achievements = useQuery(
+        api.achievements.getUserAchievements,
+        member?.userId ? { userId: member.userId } : "skip"
+    );
 
     const onRemove = async() => {
         const ok = await confirmRemove();
@@ -205,6 +213,30 @@ export const Profile =({memberId, onClose}:ProfileProps) =>{
                     </Link>
                 </div>
             </div>
+        </div>
+        <Separator />
+        <div className="flex flex-col p-4">
+            <p className="text-sm font-bold mb-4">Achievements</p>
+            {achievements && achievements.length > 0 ? (
+                <div className="flex flex-wrap gap-3">
+                    {achievements.map((ach) => (
+                        <div
+                            key={ach.key}
+                            className="flex flex-col items-center p-2 rounded bg-slate-100 dark:bg-slate-800 shadow"
+                            title={ach.description}
+                        >
+                            {ach.icon === "trophy" ? (
+                                <TrophyIcon className="w-8 h-8 text-yellow-500" />
+                            ) : (
+                                <span className="text-3xl">{ach.icon}</span>
+                            )}
+                            <span className="text-xs font-semibold mt-1">{ach.name}</span>
+                        </div>
+                    ))}
+                </div>
+            ) : (
+                <span className="text-xs text-muted-foreground">No achievements yet.</span>
+            )}
         </div>
     </div>
     </>

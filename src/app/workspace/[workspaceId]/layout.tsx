@@ -9,6 +9,8 @@ import { Sidebar } from "./sidebar";
 import { Toolbar } from "./toolbar";
 import { WorkspaceSidebar } from "./workspace-sidebar";
 import { usePanel } from "@/hooks/use-panel";
+import { useOnboarding } from "@/hooks/use-onboarding";
+import { OnboardingTour } from "@/components/onboarding/onboarding-tour";
 import { Loader } from "lucide-react";
 import { Id } from "convex/_generated/dataModel";
 import { Thread } from "@/features/messages/components/thread";
@@ -54,12 +56,17 @@ const PanelContent = ({
 
 const WorkspaceIdLayout = ({ children }: WorkspaceIdLayoutProps) => {
   const { parentMessageId, profileMemberId, onClose } = usePanel();
+  const { 
+    isOnboardingVisible, 
+    completeOnboarding, 
+    skipOnboarding 
+  } = useOnboarding();
   const showPanel = Boolean(parentMessageId || profileMemberId);
 
   return (
     <div className="h-full">
       <Toolbar />
-      <div className="flex h-[calc(100vh-2.5rem)]"> {/* 2.5rem = 40px */}
+      <div className="flex h-[calc(100vh-2.5rem)]"> 
         <Sidebar />
         <ResizablePanelGroup direction="horizontal" autoSave="ca-workspace-layout">
           <ResizablePanel defaultSize={20} minSize={12} className="bg-[#5e2c5f]">
@@ -83,6 +90,13 @@ const WorkspaceIdLayout = ({ children }: WorkspaceIdLayoutProps) => {
           )}
         </ResizablePanelGroup>
       </div>
+      
+      {/* 新手引导组件 */}
+      <OnboardingTour
+        isVisible={isOnboardingVisible}
+        onComplete={completeOnboarding}
+        onSkip={skipOnboarding}
+      />
     </div>
   );
 };
